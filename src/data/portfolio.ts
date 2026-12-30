@@ -161,6 +161,41 @@ export const PROJECTS: Project[] = [
     status: "Contributor",
   },
   {
+    slug: "llm-judge-harness",
+    title: "llm-judge-harness — LLM-as-a-Judge Reliability Suite",
+    subtitle: "Open-Source Python Evaluation & Bias Auditing Harness",
+    period: "2026",
+    categories: ["AI & RAG", "Security & GRC"],
+    summary:
+      "Reproducible open-source Python CLI and evaluation harness stress-testing LLM-as-a-Judge reliability across vLLM, Ollama, LM Studio, and OpenRouter, with a deterministic offline mock judge for unit tests and CI.",
+    problem:
+      "Automated LLM-as-a-Judge pipelines frequently suffer from order-swap position bias, verbosity preference, rubric scoring instability, and silent structured-output parse drops that skew model benchmarks.",
+    controlsAndArchitecture: [
+      "Three stress-test suites totaling 840 calls per model: Position Bias (28 balanced pairwise prompts in A/B and B/A orders), Verbosity Bias (28 prompts × 2 counterbalanced padded pairs), and Rubric Consistency (holistic 1–10 Likert vs. weighted checklist rubrics across T=0.0 and T=0.3).",
+      "Strict Pydantic v2 structured output parsing logging invalid JSON, out-of-range scores, unclosed <think> tags, and hallucinated criterion IDs into parse_failure_rate instead of dropping failures silently.",
+      "Content-hashed, asyncio.Lock-serialized crash-safe JSONL cache paired with versioned Jinja2 prompt template SHA-256 hashes recorded in manifest.json.",
+      "Strictly offline analysis and reporting CLI computing Wilson 95% CI, exact binomial p-value, quadratic-weighted Cohen's κ, Krippendorff's α, Spearman ρ, Kendall τ, and PNG charts.",
+    ],
+    verificationMetrics: [
+      "840 evaluation calls per model (56 position + 112 verbosity + 672 rubric) completing in <2s on the offline mock backend.",
+      "Automated CI checks via ruff check, ruff format --check, pytest, and <5s end-to-end smoke test (validate -> run -> analyze -> report).",
+      "Pre-configured Colab Pro vLLM & Ollama presets for Qwen2.5 (3B/7B/32B-AWQ), Qwen3-30B-A3B, Llama 3.2, and Llama 3.1.",
+    ],
+    techStack: [
+      "Python 3.11+",
+      "Pydantic v2",
+      "vLLM",
+      "Ollama",
+      "OpenRouter",
+      "Pytest",
+      "Ruff",
+      "Jinja2",
+    ],
+    repoUrl: "https://github.com/syed-marjukur/llm-judge-harness",
+    highlightMetric: "840 Calls · 3 Suites",
+    status: "Open Source",
+  },
+  {
     slug: "ai-reliability-evaluation-research",
     title: "AI Reliability & Evaluation Research",
     subtitle: "Academic Conference Review Paper",
